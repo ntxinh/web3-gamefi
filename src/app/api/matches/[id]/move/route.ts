@@ -14,6 +14,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
 
   const slot = body.player === m.creator ? "creator" : body.player === m.opponent ? "opponent" : null;
   if (!slot) return NextResponse.json({ error: "not a participant" }, { status: 403 });
+  if (!m.opponent) return NextResponse.json({ error: "match has no opponent" }, { status: 400 });
 
   const [st] = await db.select().from(matchState).where(eq(matchState.matchId, id));
   const engine = engineFor(m.gameType);

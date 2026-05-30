@@ -8,6 +8,7 @@ import { updateElo } from "./elo";
 type MatchRow = typeof matches.$inferSelect;
 
 export async function settleAndRecord(m: MatchRow, winner: string) {
+  if (m.status === "settled" || m.status === "refunded") return;
   const loser = winner === m.creator ? m.opponent! : m.creator;
 
   // On-chain payout only for real staked PvP (not bot, stake>0)
