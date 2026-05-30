@@ -12,6 +12,11 @@ export default function Home() {
         <GameCard game="ecard" title="E-Card" emoji="👑" blurb="Emperor vs Slave. Psychology + bluffing. Best-of-2, sides swap." />
         <GameCard game="rps" title="Rock-Paper-Scissors" emoji="✊" blurb="Classic standoff. Best-of-3." />
       </section>
+      <nav className="mt-8 flex gap-4 text-sm text-emerald-400">
+        <a href="/leaderboard/ecard">E-Card leaderboard</a>
+        <a href="/leaderboard/rps">RPS leaderboard</a>
+        <a href="/profile">Profile</a>
+      </nav>
     </main>
   );
 }
