@@ -11,7 +11,7 @@ export const matches = pgTable("matches", {
   gameType: text("game_type", { enum: ["ecard", "rps"] }).notNull(),
   creator: text("creator").notNull(),
   opponent: text("opponent"),
-  stakeWei: bigint("stake_wei", { mode: "bigint" }).notNull().default(0n),
+  stakeWei: bigint("stake_wei", { mode: "bigint" }).notNull(),
   status: text("status", {
     enum: ["open", "locked", "in_progress", "settled", "refunded"],
   }).notNull().default("open"),
